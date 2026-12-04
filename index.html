@@ -363,7 +363,12 @@
   </div>
 
   <script>
-    const API_URL = 'https://google.com';
+    const hostUrl ='script.google.com';
+    const scriptId = 'AKfycbxL9G06LOuASC-czOB879RkMEgA07kNq0qnmwLGc4IUOuaRWf6orj2n9dYB_SXM93JMGw';
+    const API_URL = 'https://' + hostUrl + '/macros/s/' + scriptId + '/exec';
+     
+
+ 
 
     let appData = { karyawan: [], setting: {}, rekap: [] };
     let currentPos = null;
