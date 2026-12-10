@@ -3,14 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Absensi & Cuti Karyawan - PT Ladang Nanas Mas</title>
+  <title>SunFish HRIS - SPPBE PT. Ladang Nanas Mas</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f8fafc; }
-    .emerald-grad { background: linear-gradient(135deg, #065f46 0%, #059669 100%); }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; }
+    .hero-sppbe {
+      background-image: linear-gradient(to bottom, rgba(3, 105, 161, 0.72), rgba(15, 23, 42, 0.88)), url('bg-sppbe.jpg');
+      background-size: cover;
+      background-position: center 28%;
+    }
+    .melon-btn { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+    .red-btn { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
+    .blue-btn { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%); }
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      nav, #viewAbsen, #viewLogin, #adminTabs, #adminStats, #filterTools, #deviceLockBanner, .no-print { display: none !important; }
+      header, nav, #viewBeranda, #viewGaji, #viewRiwayat, #viewLogin, #adminTabs, #adminStats, #filterTools, #deviceLockBanner, .no-print { display: none !important; }
       #viewAdmin, #tabRekapAdmin, #printArea { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; border: none !important; }
       #kopPrint, #ttdPrint { display: block !important; }
       table { width: 100% !important; border-collapse: collapse !important; font-size: 11px !important; }
@@ -19,79 +26,115 @@
     }
   </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 pb-24">
 
-  <nav class="emerald-grad text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex justify-between items-center">
-      <div class="flex items-center space-x-3">
-        <div class="bg-white/20 p-2 rounded-xl font-bold text-lg">🌿</div>
-        <div>
-          <h1 class="font-bold text-base md:text-lg leading-tight">PT LADANG NANAS MAS</h1>
-          <p class="text-[11px] text-emerald-100">Sistem Absensi, Cuti & Approval Manajer</p>
-        </div>
-      </div>
-      <div>
-        <button id="btnNavAdmin" onclick="switchView('login')" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-          Login Manajer
-        </button>
-        <button id="btnNavAbsen" onclick="switchView('absen')" class="hidden bg-white text-emerald-800 px-3 py-1.5 rounded-lg text-xs font-bold shadow">
-          Form Absensi
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <div id="loader" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white">
-    <div class="animate-spin rounded-full h-12 w-12 border-4 border-white border-t-transparent mb-3"></div>
-    <p id="loaderText" class="text-sm font-medium">Memuat data karyawan...</p>
+  <!-- GARIS AKSEN MERAH PUTIH -->
+  <div class="h-1.5 w-full flex">
+    <div class="w-1/2 bg-red-600"></div>
+    <div class="w-1/2 bg-white"></div>
   </div>
 
-  <main id="viewAbsen" class="max-w-lg mx-auto p-4 pb-20 space-y-4">
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex justify-between items-center">
-      <div>
-        <p class="text-[11px] text-slate-400 uppercase font-semibold">Waktu Server (WIB)</p>
-        <p id="clock" class="font-mono font-bold text-xl text-emerald-700">--:--:--</p>
-        <p id="dateNow" class="text-xs text-slate-500">-</p>
+  <!-- HERO BANNER FOTO TOTEM SPPBE PT. LADANG NANAS MAS -->
+  <header class="hero-sppbe text-white pt-5 pb-20 px-4 shadow-lg relative">
+    <div class="max-w-lg mx-auto">
+      <div class="flex justify-between items-start">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center shadow">
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="16" fill="#ffffff" fill-opacity="0.15"/>
+              <path d="M18 6C18 6 25 13.5 25 19.5C25 23.366 21.866 26.5 18 26.5C14.134 26.5 11 23.366 11 19.5C11 16.5 13 13.2 14.8 11.2C14.6 13.5 16 14.8 16 14.8C16 14.8 15.2 10.5 18 6Z" fill="#34d399"/>
+              <path d="M18 14C18 14 21.5 17.8 21.5 20.8C21.5 22.733 19.933 24.3 18 24.3C16.067 24.3 14.5 22.733 14.5 20.8C14.5 18.8 16.5 16.2 18 14Z" fill="#ef4444"/>
+              <rect x="12" y="28" width="12" height="2.5" rx="1.25" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-red-600 text-white px-2 py-0.5 rounded-full shadow">SPPBE ELPIJI 3 KG</span>
+            <h1 class="font-extrabold text-base tracking-wide drop-shadow mt-0.5">PT. LADANG NANAS MAS</h1>
+          </div>
+        </div>
+        <div id="gpsBadge" class="text-right">
+          <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/40 backdrop-blur-sm text-white border border-white/30">
+            Mencari GPS...
+          </span>
+        </div>
       </div>
-      <div id="gpsBadge" class="text-right">
-        <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700">
-          Mencari GPS...
-        </span>
-        <p id="jarakText" class="text-[11px] text-slate-400 mt-1">Menghitung jarak...</p>
+
+      <!-- JAM DIGITAL BESAR DI ATAS FOTO TOTEM -->
+      <div class="mt-5 text-center">
+        <p id="dateNow" class="text-xs font-medium text-sky-100 drop-shadow">-</p>
+        <p id="clock" class="font-mono font-extrabold text-4xl text-white tracking-wider drop-shadow-md mt-0.5">--:--:--</p>
+        <p id="jarakText" class="text-[11px] font-semibold text-emerald-300 mt-1 drop-shadow">Menghitung jarak lokasi SPPBE...</p>
       </div>
     </div>
+  </header>
 
-    <div id="deviceLockBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-900">
-      <p class="font-bold">🔒 Perangkat Terkunci Anti-Titip Absen</p>
-      <p id="deviceLockText" class="mt-0.5">HP ini sudah dipakai absen hari ini.</p>
-    </div>
+  <!-- LOADER -->
+  <div id="loader" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white">
+    <div class="animate-spin rounded-full h-12 w-12 border-4 border-emerald-400 border-t-transparent mb-3"></div>
+    <p id="loaderText" class="text-sm font-medium">Menghubungkan SunFish HRIS...</p>
+  </div>
 
-    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
+  <!-- ================= TAB 1: BERANDA SUNFISH HR ================= -->
+  <main id="viewBeranda" class="max-w-lg mx-auto px-4 -mt-12 space-y-4">
+
+    <!-- FLOATING EMPLOYEE PROFILE CARD ALA SUNFISH -->
+    <div class="bg-white rounded-2xl p-4 shadow-lg border border-slate-100 space-y-3">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+        <div>
+          <p class="text-[10px] font-extrabold text-sky-600 uppercase tracking-wider">Kartu Personel SPPBE</p>
+          <p id="profJabatan" class="text-xs text-slate-500 font-semibold">Pilih nama Anda untuk mulai absen</p>
+        </div>
+        <div id="infoCutiBox" class="hidden text-right">
+          <span class="text-[10px] text-slate-400 block">Kuota Cuti</span>
+          <span id="teksSisaCuti" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">6 Hari</span>
+        </div>
+      </div>
+
       <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">1. Nama Karyawan</label>
-        <select id="pilihNama" onchange="onPilihKaryawan()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
-          <option value="">-- Pilih Nama Anda --</option>
+        <select id="pilihNama" onchange="onPilihKaryawan()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-sky-500 outline-none">
+          <option value="">-- Pilih Nama Karyawan --</option>
         </select>
-        <div id="infoCutiBox" class="hidden mt-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs flex justify-between items-center">
-          <span class="text-emerald-800 font-semibold">Sisa Kuota Cuti Anda:</span>
-          <span id="teksSisaCuti" class="font-extrabold text-emerald-700 bg-white px-2.5 py-0.5 rounded-lg border border-emerald-300">6 Hari</span>
-        </div>
       </div>
 
-      <div>
-        <label class="block text-xs font-bold text-slate-600 mb-1">2. Jenis Kehadiran / Pengajuan</label>
-        <div class="grid grid-cols-5 gap-1.5" id="jenisGroup">
-          <button type="button" onclick="setJenis('Masuk', this)" class="jenis-btn py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow">Masuk</button>
-          <button type="button" onclick="setJenis('Pulang', this)" class="jenis-btn py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Pulang</button>
-          <button type="button" onclick="setJenis('Cuti', this)" class="jenis-btn py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Cuti</button>
-          <button type="button" onclick="setJenis('Izin', this)" class="jenis-btn py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Izin</button>
-          <button type="button" onclick="setJenis('Sakit', this)" class="jenis-btn py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Sakit</button>
-        </div>
+      <div id="deviceLockBanner" class="hidden bg-red-50 border border-red-200 rounded-xl p-2.5 text-[11px] text-red-800 flex items-center gap-2">
+        <span class="text-base">🔒</span>
+        <span id="deviceLockText" class="font-semibold">HP ini terkunci untuk 1 karyawan hari ini.</span>
       </div>
 
+      <!-- 6 MENU IKON CEPAT ALA SUNFISH HR MOBILE -->
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="pilihModeForm('Kerja')" id="menuKerja" class="flex flex-col items-center p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-500 transition">
+          <div class="w-9 h-9 rounded-xl melon-btn text-white flex items-center justify-center font-bold text-sm shadow-sm">⏱️</div>
+          <span class="text-[10px] font-extrabold text-emerald-800 mt-1.5">Absen Kerja</span>
+        </button>
+        <button type="button" onclick="pilihModeForm('Cuti')" id="menuCuti" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 transition">
+          <div class="w-9 h-9 rounded-xl blue-btn text-white flex items-center justify-center font-bold text-sm shadow-sm">🏖️</div>
+          <span class="text-[10px] font-bold text-slate-700 mt-1.5">Ajukan Cuti</span>
+        </button>
+        <button type="button" onclick="pilihModeForm('Izin')" id="menuIzin" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 transition">
+          <div class="w-9 h-9 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold text-sm shadow-sm">📝</div>
+          <span class="text-[10px] font-bold text-slate-700 mt-1.5">Izin Lain</span>
+        </button>
+        <button type="button" onclick="pilihModeForm('Sakit')" id="menuSakit" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-red-50 transition">
+          <div class="w-9 h-9 rounded-xl red-btn text-white flex items-center justify-center font-bold text-sm shadow-sm">🏥</div>
+          <span class="text-[10px] font-bold text-slate-700 mt-1.5">Lapor Sakit</span>
+        </button>
+        <button type="button" onclick="bukaModalPin()" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-emerald-50 transition">
+          <div class="w-9 h-9 rounded-xl bg-slate-800 text-amber-400 flex items-center justify-center font-bold text-sm shadow-sm">💵</div>
+          <span class="text-[10px] font-bold text-slate-700 mt-1.5">Slip Gaji & PIN</span>
+        </button>
+        <button type="button" onclick="switchBottomTab('riwayat')" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-sky-50 transition">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">📊</div>
+          <span class="text-[10px] font-bold text-slate-700 mt-1.5">Status ACC</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KARTU FORM KEHADIRAN & KAMERA -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
       <div id="boxKerja">
-        <label class="block text-xs font-bold text-slate-600 mb-1">3. Unit / Kegiatan Kerja</label>
-        <select id="pilihKegiatan" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+        <label class="block text-xs font-bold text-slate-600 mb-1">Unit / Divisi Bertugas</label>
+        <select id="pilihKegiatan" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
           <option value="Operasional Filling & Produksi LPG">Operasional Filling & Produksi LPG</option>
           <option value="Security & Pengamanan Gerbang">Security & Pengamanan Gerbang</option>
           <option value="Teknisi & Maintenance SPPBE">Teknisi & Maintenance SPPBE</option>
@@ -100,88 +143,190 @@
         </select>
       </div>
 
-      <div id="boxPengajuan" class="hidden bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-3">
-        <p class="text-[11px] font-bold text-blue-800">📋 Form Pengajuan (Wajib Persetujuan Manajer)</p>
+      <div id="boxPengajuan" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3.5 space-y-3">
+        <div class="flex justify-between items-center">
+          <span id="judulPengajuan" class="text-xs font-extrabold text-sky-900 uppercase">Form Pengajuan Cuti</span>
+          <span class="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded-full font-bold">Approval Manajer</span>
+        </div>
+        <div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Hari</label>
           <input type="number" id="inputDurasi" min="1" max="6" value="1" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Alasan / Keterangan Lengkap</label>
-          <textarea id="inputAlasan" rows="2" placeholder="Contoh: Izin keperluan keluarga / Sakit demam berobat ke klinik..." class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs"></textarea>
+          <textarea id="inputAlasan" rows="2" placeholder="Tuliskan alasan cuti / izin / keterangan sakit..." class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs"></textarea>
         </div>
       </div>
 
+      <!-- KAMERA SELFIE / BUKTI -->
       <div>
-        <div class="flex justify-between items-center mb-1">
-          <label id="labelFoto" class="block text-xs font-bold text-slate-600">4. Foto Selfie Lokasi</label>
-          <button type="button" onclick="startCamera()" class="text-xs text-emerald-700 font-semibold hover:underline">Reset Kamera</button>
+        <div class="flex justify-between items-center mb-1.5">
+          <label id="labelFoto" class="block text-xs font-bold text-slate-600">Foto Selfie Kehadiran</label>
+          <button type="button" onclick="startCamera()" class="text-xs text-sky-700 font-bold hover:underline">Reset Kamera</button>
         </div>
         <div class="relative bg-slate-900 rounded-xl overflow-hidden aspect-[4/3] flex items-center justify-center">
           <video id="video" autoplay playsinline class="w-full h-full object-cover"></video>
           <canvas id="canvas" class="hidden"></canvas>
           <img id="preview" class="hidden w-full h-full object-cover" />
         </div>
-        <button type="button" id="btnCapture" onclick="capturePhoto()" class="mt-2 w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold">
-          Ambil Foto
+        <button type="button" onclick="capturePhoto()" class="mt-2.5 w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm">
+          📸 Ambil Foto Sekarang
         </button>
       </div>
 
-      <button id="btnSubmit" onclick="kirimAbsen()" class="w-full py-3.5 emerald-grad hover:opacity-95 text-white font-bold rounded-xl shadow-md transition text-sm">
-        Kirim Absensi Sekarang
+      <div id="tombolKerjaGroup" class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="kirimAbsen('Masuk')" class="py-3.5 melon-btn hover:opacity-95 text-white font-extrabold rounded-xl shadow-md text-xs tracking-wide">
+          ✅ CLOCK IN (MASUK)
+        </button>
+        <button type="button" onclick="kirimAbsen('Pulang')" class="py-3.5 red-btn hover:opacity-95 text-white font-extrabold rounded-xl shadow-md text-xs tracking-wide">
+          🚪 CLOCK OUT (PULANG)
+        </button>
+      </div>
+
+      <button type="button" id="btnSubmitPengajuan" onclick="kirimAbsen(modePengajuanAktif)" class="hidden w-full py-3.5 blue-btn hover:opacity-95 text-white font-extrabold rounded-xl shadow-md text-xs tracking-wide">
+        📩 KIRIM PENGAJUAN KE MANAJER
       </button>
     </div>
+
+    <!-- RINGKASAN HARI INI ALA SUNFISH -->
+    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+      <h3 class="text-xs font-extrabold text-slate-700 uppercase mb-2">📌 Aktivitas Anda Hari Ini</h3>
+      <div id="todayLogBox" class="text-xs text-slate-400">Pilih nama Anda untuk melihat status Clock In / Clock Out hari ini.</div>
+    </div>
   </main>
-  <section id="viewLogin" class="hidden max-w-sm mx-auto p-4 mt-10">
-    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 space-y-4">
+
+  <!-- ================= TAB 2: SLIP GAJI & PROFIL PRIBADI ================= -->
+  <section id="viewGaji" class="hidden max-w-lg mx-auto px-4 -mt-12 space-y-4">
+    <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">PRIBADI & RAHASIA</span>
+          <h2 id="gajiNama" class="font-extrabold text-base text-slate-800 mt-1">-</h2>
+          <p id="gajiJabatan" class="text-xs text-slate-500">-</p>
+        </div>
+        <button onclick="kunciUlangGaji()" class="text-xs bg-red-50 text-red-700 border border-red-200 px-3 py-1.5 rounded-xl font-bold">
+          🔒 Kunci Layar
+        </button>
+      </div>
+
+      <!-- DATA KEPEGAWAIAN, BANK & BPJS -->
+      <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs space-y-1.5">
+        <p class="font-extrabold text-slate-700 uppercase text-[11px] mb-1">Data Identitas, Rekening & BPJS</p>
+        <div class="flex justify-between"><span class="text-slate-500">NIK / No. KTP:</span><span id="profKtp" class="font-bold font-mono">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Email:</span><span id="profEmail" class="font-semibold">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Rekening Bank:</span><span id="profBank" class="font-extrabold text-emerald-700">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">BPJS Kesehatan:</span><span id="profBpjsKes" class="font-mono font-semibold">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">BPJS Ketenagakerjaan:</span><span id="profBpjsTk" class="font-mono font-semibold">-</span></div>
+      </div>
+
+      <!-- DAFTAR SLIP GAJI BULANAN -->
+      <div>
+        <h3 class="font-extrabold text-xs text-slate-700 uppercase mb-2">Rincian Slip Gaji Bulanan</h3>
+        <div id="listSlipGaji" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: RIWAYAT & STATUS ACC MANAJER ================= -->
+  <section id="viewRiwayat" class="hidden max-w-lg mx-auto px-4 -mt-12 space-y-4">
+    <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 space-y-3">
+      <div class="border-b pb-2.5">
+        <h2 class="font-extrabold text-base text-slate-800">Riwayat Kehadiran & Status ACC</h2>
+        <p id="riwayatSub" class="text-xs text-slate-500">Menampilkan riwayat absensi & persetujuan Manajer</p>
+      </div>
+      <div id="listRiwayatKaryawan" class="space-y-2.5 text-xs"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: LOGIN & DASHBOARD MANAJER ================= -->
+  <section id="viewLogin" class="hidden max-w-sm mx-auto px-4 -mt-12">
+    <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 space-y-4">
       <div class="text-center">
-        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">🔑</div>
-        <h2 class="font-bold text-lg text-slate-800">Login Manajer / Admin</h2>
-        <p class="text-xs text-slate-400">PT Ladang Nanas Mas</p>
+        <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">🔑</div>
+        <h2 class="font-extrabold text-lg text-slate-800">Portal Manajer / HRD</h2>
+        <p class="text-xs text-slate-400">SPPBE PT. Ladang Nanas Mas</p>
       </div>
       <div class="space-y-3">
         <input type="text" id="loginUser" placeholder="Username (abdulpatah)" class="w-full p-3 bg-slate-50 border rounded-xl text-sm">
         <input type="password" id="loginPass" placeholder="Password" class="w-full p-3 bg-slate-50 border rounded-xl text-sm">
-        <button onclick="prosesLogin()" class="w-full py-3 emerald-grad text-white font-bold rounded-xl text-sm shadow">
-          Masuk Dashboard
+        <button onclick="prosesLogin()" class="w-full py-3 blue-btn text-white font-extrabold rounded-xl text-sm shadow">
+          Masuk Dashboard Manajer
         </button>
       </div>
     </div>
   </section>
 
-  <section id="viewAdmin" class="hidden max-w-5xl mx-auto p-4 pb-20 space-y-5">
-    <div id="adminTabs" class="flex flex-wrap gap-2 border-b pb-3">
-      <button id="btnTabRekap" onclick="switchAdminTab('rekap')" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white">Rekap Absensi</button>
-      <button id="btnTabApproval" onclick="switchAdminTab('approval')" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border">
-        Persetujuan Cuti / Izin (<span id="badgePending" class="text-red-600 font-extrabold">0</span>)
+  <!-- MODAL PIN KARYAWAN -->
+  <div id="modalPin" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-xs shadow-2xl space-y-3 text-center">
+      <div class="w-11 h-11 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold">🔐</div>
+      <h3 class="font-extrabold text-base text-slate-800">Verifikasi PIN Pribadi</h3>
+      <p id="pinNamaLabel" class="text-xs text-slate-500">Masukkan PIN untuk membuka Slip Gaji & Data Bank</p>
+      <input type="password" id="inputPinKaryawan" maxlength="6" placeholder="••••" class="w-full p-3 text-center tracking-widest font-mono font-extrabold text-lg bg-slate-50 border border-slate-300 rounded-xl">
+      <div class="flex gap-2 pt-1">
+        <button onclick="document.getElementById('modalPin').classList.add('hidden')" class="flex-1 py-2.5 bg-slate-100 font-bold rounded-xl text-xs">Batal</button>
+        <button onclick="verifikasiPin()" class="flex-1 py-2.5 melon-btn text-white font-bold rounded-xl text-xs">Buka Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR ALA SUNFISH HR MOBILE -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40">
+    <div class="max-w-lg mx-auto grid grid-cols-4 text-center py-2">
+      <button onclick="switchBottomTab('beranda')" id="navBeranda" class="flex flex-col items-center text-sky-700 font-extrabold">
+        <span class="text-lg">🏠</span>
+        <span class="text-[10px] mt-0.5">Beranda</span>
       </button>
-      <button id="btnTabKaryawan" onclick="switchAdminTab('karyawan')" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border">Data Karyawan & Cuti</button>
-      <button id="btnTabGps" onclick="switchAdminTab('gps')" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border">Pengaturan GPS</button>
+      <button onclick="bukaModalPin()" id="navGaji" class="flex flex-col items-center text-slate-400 font-semibold">
+        <span class="text-lg">💵</span>
+        <span class="text-[10px] mt-0.5">Slip Gaji</span>
+      </button>
+      <button onclick="switchBottomTab('riwayat')" id="navRiwayat" class="flex flex-col items-center text-slate-400 font-semibold">
+        <span class="text-lg">📋</span>
+        <span class="text-[10px] mt-0.5">Riwayat</span>
+      </button>
+      <button onclick="switchBottomTab('manajer')" id="navManajer" class="flex flex-col items-center text-slate-400 font-semibold">
+        <span class="text-lg">👔</span>
+        <span class="text-[10px] mt-0.5">Manajer</span>
+      </button>
+    </div>
+  </nav>
+  <!-- ================= DASHBOARD MANAJER ================= -->
+  <section id="viewAdmin" class="hidden max-w-5xl mx-auto p-4 -mt-10 pb-24 space-y-5">
+    <div id="adminTabs" class="flex flex-wrap gap-2 bg-white p-3 rounded-2xl shadow-md border border-slate-100">
+      <button id="btnTabRekap" onclick="switchAdminTab('rekap')" class="px-4 py-2 rounded-xl text-xs font-extrabold melon-btn text-white shadow-sm">Rekap Absensi</button>
+      <button id="btnTabApproval" onclick="switchAdminTab('approval')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">
+        Persetujuan Cuti/Izin (<span id="badgePending" class="text-red-600 font-extrabold">0</span>)
+      </button>
+      <button id="btnTabKaryawan" onclick="switchAdminTab('karyawan')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Data Karyawan & Cuti</button>
+      <button id="btnTabGps" onclick="switchAdminTab('gps')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Pengaturan GPS</button>
     </div>
 
+    <!-- TAB REKAP ABSENSI -->
     <div id="tabRekapAdmin" class="space-y-4">
       <div id="adminStats" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-white p-4 rounded-xl border shadow-sm">
-          <p class="text-xs text-slate-400">Total Karyawan</p>
-          <p id="statTotal" class="text-2xl font-bold text-slate-800">0</p>
+        <div class="bg-white p-4 rounded-2xl border shadow-sm">
+          <p class="text-xs text-slate-400">Total Personel</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-slate-800">0</p>
         </div>
-        <div class="bg-white p-4 rounded-xl border shadow-sm">
-          <p class="text-xs text-slate-400">Hadir Masuk</p>
-          <p id="statMasuk" class="text-2xl font-bold text-emerald-600">0</p>
+        <div class="bg-white p-4 rounded-2xl border shadow-sm">
+          <p class="text-xs text-slate-400">Clock In (Masuk)</p>
+          <p id="statMasuk" class="text-2xl font-extrabold text-emerald-600">0</p>
         </div>
-        <div class="bg-white p-4 rounded-xl border shadow-sm">
+        <div class="bg-white p-4 rounded-2xl border shadow-sm">
           <p class="text-xs text-slate-400">Cuti / Izin / Sakit</p>
-          <p id="statIzin" class="text-2xl font-bold text-blue-600">0</p>
+          <p id="statIzin" class="text-2xl font-extrabold text-sky-600">0</p>
         </div>
-        <div class="bg-white p-4 rounded-xl border shadow-sm">
-          <p class="text-xs text-slate-400">Menunggu Manajer</p>
-          <p id="statPending" class="text-2xl font-bold text-amber-500">0</p>
+        <div class="bg-white p-4 rounded-2xl border shadow-sm">
+          <p class="text-xs text-slate-400">Menunggu ACC</p>
+          <p id="statPending" class="text-2xl font-extrabold text-red-600">0</p>
         </div>
       </div>
 
       <div id="printArea" class="bg-white rounded-2xl shadow-sm border overflow-hidden">
         <div id="kopPrint" class="hidden text-center border-b-2 border-black pb-3 mb-4">
-          <h2 class="text-lg font-extrabold uppercase">PT. LADANG NANAS MAS</h2>
+          <h2 class="text-lg font-extrabold uppercase">SPPBE PT. LADANG NANAS MAS</h2>
           <p class="text-xs">Laporan Rekapitulasi Absensi & Cuti Karyawan</p>
           <p id="labelPeriodePrint" class="text-xs font-bold mt-1">Periode: Semua Data</p>
         </div>
@@ -189,14 +334,14 @@
         <div id="filterTools" class="p-4 border-b bg-slate-50 flex flex-wrap gap-2 justify-between items-center">
           <div class="flex flex-wrap items-center gap-2">
             <input type="month" id="filterBulan" onchange="renderRekapAdmin()" class="px-3 py-1.5 border rounded-lg text-xs bg-white">
-            <button onclick="resetFilterBulan()" class="px-2.5 py-1.5 bg-slate-200 rounded-lg text-xs font-semibold">Semua Bulan</button>
-            <input type="text" id="cariRekap" onkeyup="renderRekapAdmin()" placeholder="Cari nama..." class="px-3 py-1.5 border rounded-lg text-xs bg-white">
+            <button onclick="resetFilterBulan()" class="px-2.5 py-1.5 bg-slate-200 rounded-lg text-xs font-bold">Semua Bulan</button>
+            <input type="text" id="cariRekap" onkeyup="renderRekapAdmin()" placeholder="Cari nama / NIK..." class="px-3 py-1.5 border rounded-lg text-xs bg-white">
           </div>
           <div class="flex gap-2">
             <button onclick="resetKunciHP()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
               Buka Kunci HP Ini
             </button>
-            <button onclick="cetakPDF()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+            <button onclick="cetakPDF()" class="red-btn text-white px-3 py-1.5 rounded-lg text-xs font-bold">
               Cetak / PDF
             </button>
           </div>
@@ -204,7 +349,7 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-[11px]">
               <tr>
                 <th class="p-3">No</th>
                 <th class="p-3">Waktu</th>
@@ -229,7 +374,7 @@
             </div>
             <div class="text-center">
               <p id="tglCetakPrint">Sukabumi, -</p>
-              <p class="font-bold">Admin HRD / DO</p>
+              <p class="font-bold">Admin HRD / Keuangan</p>
               <br><br><br>
               <p class="underline font-bold">( FITRIA NUR AZZAHRA )</p>
             </div>
@@ -238,10 +383,11 @@
       </div>
     </div>
 
+    <!-- TAB APPROVAL CUTI / IZIN / SAKIT -->
     <div id="tabApprovalAdmin" class="hidden bg-white rounded-2xl shadow-sm border overflow-hidden">
-      <div class="p-4 border-b bg-amber-50">
-        <h3 class="font-bold text-sm text-amber-900">Daftar Pengajuan Cuti, Izin & Sakit (Kendali Manajer)</h3>
-        <p class="text-[11px] text-amber-700">Menyetujui Cuti akan otomatis memotong jatah cuti 6 hari karyawan yang bersangkutan</p>
+      <div class="p-4 border-b bg-sky-50">
+        <h3 class="font-extrabold text-sm text-sky-900">Persetujuan Cuti, Izin & Sakit (Kendali Manajer)</h3>
+        <p class="text-[11px] text-sky-700">Menyetujui Cuti otomatis memotong kuota cuti 6 hari karyawan yang bersangkutan</p>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -252,7 +398,7 @@
               <th class="p-3">Jenis & Hari</th>
               <th class="p-3">Alasan / Keterangan</th>
               <th class="p-3">Bukti Foto</th>
-              <th class="p-3 text-center">Keputusan Manajer</th>
+              <th class="p-3 text-center">Keputusan</th>
             </tr>
           </thead>
           <tbody id="tbodyApproval" class="divide-y divide-slate-100"></tbody>
@@ -260,19 +406,23 @@
       </div>
     </div>
 
+    <!-- TAB DATA KARYAWAN & CUTI -->
     <div id="tabKaryawanAdmin" class="hidden bg-white rounded-2xl shadow-sm border overflow-hidden">
       <div class="p-4 border-b flex flex-wrap gap-2 justify-between items-center">
-        <h3 class="font-bold text-sm text-slate-700">Daftar Karyawan & Sisa Kuota Cuti (Maks. 6 Hari)</h3>
+        <div>
+          <h3 class="font-extrabold text-sm text-slate-800">Daftar Personel & Kuota Cuti (6 Hari)</h3>
+          <p class="text-[11px] text-slate-400">Isi data PIN, Rekening Bank, BPJS & Gaji langsung di Google Sheets</p>
+        </div>
         <div class="flex gap-2">
           <input type="text" id="cariKaryawan" onkeyup="renderTabelKaryawan()" placeholder="Cari nama / NIK..." class="px-3 py-1.5 border rounded-lg text-xs bg-slate-50">
-          <button onclick="bukaModalKaryawan(-1)" class="emerald-grad text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+          <button onclick="bukaModalKaryawan(-1)" class="melon-btn text-white px-3 py-1.5 rounded-lg text-xs font-bold">
             + Tambah Karyawan
           </button>
         </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
-          <thead class="bg-slate-50 text-slate-500 uppercase text-[11px]">
+          <thead class="bg-slate-100 text-slate-600 uppercase text-[11px]">
             <tr>
               <th class="p-3">NIK / ID</th>
               <th class="p-3">Nama Lengkap</th>
@@ -288,14 +438,15 @@
       </div>
     </div>
 
+    <!-- TAB PENGATURAN GPS -->
     <div id="tabGpsAdmin" class="hidden bg-white rounded-2xl p-5 shadow-sm border space-y-4">
       <div class="flex justify-between items-center border-b pb-3">
         <div>
-          <h3 class="font-bold text-sm text-slate-800">Pengaturan Titik Pusat & Radius GPS</h3>
-          <p class="text-xs text-slate-400">Hanya berlaku untuk Absen Masuk & Pulang (Cuti/Izin/Sakit bebas radius)</p>
+          <h3 class="font-extrabold text-sm text-slate-800">Pengaturan Titik Koordinat & Radius SPPBE</h3>
+          <p class="text-xs text-slate-400">Berlaku untuk Clock In & Clock Out (Cuti/Izin/Sakit bebas radius)</p>
         </div>
-        <button onclick="ambilLokasiSekarang()" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg text-xs font-bold">
-          Gunakan Lokasi Saya Saat Ini
+        <button onclick="ambilLokasiSekarang()" class="bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-lg text-xs font-bold">
+          Ambil Lokasi Saya Saat Ini
         </button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -312,15 +463,16 @@
           <input type="number" id="setRadius" class="w-full p-2.5 border rounded-lg bg-slate-50 font-mono">
         </div>
       </div>
-      <button onclick="simpanSettingGPS()" class="emerald-grad text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+      <button onclick="simpanSettingGPS()" class="blue-btn text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow">
         Simpan Pengaturan GPS
       </button>
     </div>
   </section>
 
-  <div id="modalKaryawan" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <!-- MODAL EDIT KARYAWAN -->
+  <div id="modalKaryawan" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl p-5 w-full max-w-sm shadow-xl space-y-3 text-xs">
-      <h3 id="modalTitle" class="font-bold text-base text-slate-800 border-b pb-2">Edit Data Karyawan</h3>
+      <h3 id="modalTitle" class="font-extrabold text-base text-slate-800 border-b pb-2">Edit Data Karyawan</h3>
       <input type="hidden" id="editRowIndex" value="-1">
       <div>
         <label class="block font-bold mb-1">NIK / ID Karyawan</label>
@@ -357,24 +509,22 @@
       </div>
       <div class="flex gap-2 pt-2">
         <button onclick="tutupModal()" class="flex-1 py-2.5 bg-slate-100 font-bold rounded-xl">Batal</button>
-        <button onclick="simpanKaryawan()" class="flex-1 py-2.5 emerald-grad text-white font-bold rounded-xl">Simpan</button>
+        <button onclick="simpanKaryawan()" class="flex-1 py-2.5 melon-btn text-white font-bold rounded-xl">Simpan</button>
       </div>
     </div>
   </div>
 
   <script>
-    const hostUrl ='script.google.com';
+    const hostUrl = 'script.google.com';
     const scriptId = 'AKfycbxL9G06LOuASC-czOB879RkMEgA07kNq0qnmwLGc4IUOuaRWf6orj2n9dYB_SXM93JMGw';
     const API_URL = 'https://' + hostUrl + '/macros/s/' + scriptId + '/exec';
-     
-
- 
 
     let appData = { karyawan: [], setting: {}, rekap: [] };
     let currentPos = null;
     let currentJarak = 99999;
-    let jenisAbsen = 'Masuk';
+    let modePengajuanAktif = 'Masuk';
     let photoBase64 = '';
+    let gajiTerbuka = false;
 
     setInterval(function() {
       const now = new Date();
@@ -405,7 +555,7 @@
       if (locked) {
         const info = JSON.parse(locked);
         banner.classList.remove('hidden');
-        document.getElementById('deviceLockText').innerText = 'HP ini terkunci untuk ' + info.nama + ' (NIK: ' + info.id + ') hari ini.';
+        document.getElementById('deviceLockText').innerText = 'HP terkunci untuk ' + info.nama + ' (NIK: ' + info.id + ') hari ini.';
         for (let i = 0; i < sel.options.length; i++) {
           if (sel.options[i].value === info.id) {
             sel.selectedIndex = i;
@@ -421,7 +571,7 @@
     }
 
     async function loadData() {
-      showLoader(true, 'Mengambil data terbaru...');
+      showLoader(true, 'Memuat data SunFish HRIS...');
       try {
         const res = await fetch(API_URL + '?action=init');
         const json = await res.json();
@@ -444,10 +594,11 @@
 
     function renderDropdownKaryawan() {
       const sel = document.getElementById('pilihNama');
+      const cur = sel.value;
       sel.innerHTML = '';
       const def = document.createElement('option');
       def.value = '';
-      def.textContent = '-- Pilih Nama Anda --';
+      def.textContent = '-- Pilih Nama Karyawan --';
       sel.appendChild(def);
 
       appData.karyawan.forEach(function(k) {
@@ -456,43 +607,86 @@
           opt.value = k.id;
           opt.dataset.nama = k.nama;
           opt.dataset.jabatan = k.jabatan;
+          opt.dataset.shift = k.shift;
           opt.dataset.cuti = k.sisaCuti;
           opt.textContent = k.nama + ' (' + k.jabatan + ')';
           sel.appendChild(opt);
         }
       });
+      if (cur) { sel.value = cur; }
     }
 
     function onPilihKaryawan() {
       const sel = document.getElementById('pilihNama');
       const box = document.getElementById('infoCutiBox');
+      gajiTerbuka = false;
+
       if (!sel.value) {
         box.classList.add('hidden');
+        document.getElementById('profJabatan').innerText = 'Pilih nama Anda untuk mulai absen';
+        document.getElementById('todayLogBox').innerText = 'Pilih nama Anda untuk melihat status Clock In / Clock Out hari ini.';
         return;
       }
+
       const opt = sel.options[sel.selectedIndex];
+      document.getElementById('profJabatan').innerText = 'NIK: ' + opt.value + ' | ' + opt.dataset.jabatan + ' (Shift ' + opt.dataset.shift + ')';
       document.getElementById('teksSisaCuti').innerText = (opt.dataset.cuti || 0) + ' Hari';
       box.classList.remove('hidden');
+
+      renderTodayActivity(opt.value);
+      renderRiwayatPribadi(opt.value, opt.dataset.nama);
     }
 
-    function setJenis(jenis, btn) {
-      jenisAbsen = jenis;
-      document.querySelectorAll('.jenis-btn').forEach(function(b) {
-        b.className = 'jenis-btn py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600';
+    function renderTodayActivity(nik) {
+      const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const hariIni = appData.rekap.filter(function(r) { return r.id === nik && r.waktu.includes(tgl); });
+      const box = document.getElementById('todayLogBox');
+      box.innerHTML = '';
+
+      if (hariIni.length === 0) {
+        box.textContent = 'Belum ada catatan Clock In / Clock Out hari ini.';
+        return;
+      }
+
+      hariIni.forEach(function(item) {
+        const row = document.createElement('div');
+        row.className = 'flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0 text-slate-700';
+        const sp1 = document.createElement('span');
+        sp1.className = 'font-bold';
+        sp1.textContent = item.jenis + ' (' + item.approval + ')';
+        const sp2 = document.createElement('span');
+        sp2.className = 'font-mono text-sky-700 font-bold';
+        sp2.textContent = item.waktu.split(' ')[1] || item.waktu;
+        row.appendChild(sp1);
+        row.appendChild(sp2);
+        box.appendChild(row);
       });
-      btn.className = 'jenis-btn py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow';
-
-      const isPengajuan = (jenis === 'Cuti' || jenis === 'Izin' || jenis === 'Sakit');
-      document.getElementById('boxKerja').classList.toggle('hidden', isPengajuan);
-      document.getElementById('boxPengajuan').classList.toggle('hidden', !isPengajuan);
-      document.getElementById('labelFoto').innerText = isPengajuan
-        ? '4. Foto Bukti / Surat Dokter'
-        : '4. Foto Selfie Lokasi';
-      document.getElementById('btnSubmit').innerText = isPengajuan
-        ? 'Kirim Pengajuan ' + jenis + ' ke Manajer'
-        : 'Kirim Absensi ' + jenis + ' Sekarang';
     }
 
+    function pilihModeForm(mode) {
+      const menus = ['Kerja', 'Cuti', 'Izin', 'Sakit'];
+      menus.forEach(function(m) {
+        const el = document.getElementById('menu' + m);
+        el.className = (m === mode)
+          ? 'flex flex-col items-center p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-500 transition'
+          : 'flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200 transition';
+      });
+
+      const isKerja = (mode === 'Kerja');
+      document.getElementById('boxKerja').classList.toggle('hidden', !isKerja);
+      document.getElementById('boxPengajuan').classList.toggle('hidden', isKerja);
+      document.getElementById('tombolKerjaGroup').classList.toggle('hidden', !isKerja);
+      document.getElementById('btnSubmitPengajuan').classList.toggle('hidden', isKerja);
+
+      if (!isKerja) {
+        modePengajuanAktif = mode;
+        document.getElementById('judulPengajuan').innerText = 'Form Pengajuan ' + mode;
+        document.getElementById('labelFoto').innerText = mode === 'Sakit' ? 'Foto Surat Dokter / Bukti Sakit' : 'Foto Bukti / Lampiran';
+        document.getElementById('btnSubmitPengajuan').innerText = '📩 KIRIM PENGAJUAN ' + mode.toUpperCase() + ' KE MANAJER';
+      } else {
+        document.getElementById('labelFoto').innerText = 'Foto Selfie Kehadiran';
+      }
+    }
     function initGPS() {
       if (!navigator.geolocation) { return; }
       navigator.geolocation.watchPosition(function(pos) {
@@ -502,10 +696,10 @@
           const valid = currentJarak <= appData.setting.radius;
           const badge = document.getElementById('gpsBadge').querySelector('span');
           badge.className = valid
-            ? 'inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700'
-            : 'inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-100 text-red-700';
-          badge.innerText = valid ? 'Dalam Radius' : 'Di Luar Radius';
-          document.getElementById('jarakText').innerText = 'Jarak: ' + Math.round(currentJarak) + 'm (Maks ' + appData.setting.radius + 'm)';
+            ? 'inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/80 text-white border border-white/40'
+            : 'inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-600/90 text-white border border-white/40';
+          badge.innerText = valid ? 'Dalam Area SPPBE' : 'Di Luar Area';
+          document.getElementById('jarakText').innerText = 'Jarak ke Pos SPPBE: ' + Math.round(currentJarak) + 'm (Maks ' + appData.setting.radius + 'm)';
         }
       }, function() {
         document.getElementById('jarakText').innerText = 'Aktifkan GPS HP Anda!';
@@ -521,6 +715,7 @@
       const a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
+
     async function startCamera() {
       photoBase64 = '';
       document.getElementById('preview').classList.add('hidden');
@@ -538,7 +733,7 @@
       const canvas = document.getElementById('canvas');
       const preview = document.getElementById('preview');
       const sel = document.getElementById('pilihNama');
-      const namaStr = sel.value ? sel.options[sel.selectedIndex].dataset.nama : 'KARYAWAN';
+      const namaStr = sel.value ? sel.options[sel.selectedIndex].dataset.nama : 'PERSONEL SPPBE';
       const waktuStr = new Date().toLocaleString('id-ID');
 
       canvas.width = 480;
@@ -546,12 +741,11 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      // Watermark Stempel Anti-Manipulasi Foto
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
       ctx.fillRect(0, canvas.height - 46, canvas.width, 46);
-      ctx.fillStyle = '#fbbf24';
+      ctx.fillStyle = '#34d399';
       ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(namaStr + ' (' + jenisAbsen.toUpperCase() + ')', 12, canvas.height - 26);
+      ctx.fillText(namaStr + ' - PT. LADANG NANAS MAS', 12, canvas.height - 26);
       ctx.fillStyle = '#ffffff';
       ctx.font = '11px monospace';
       ctx.fillText(waktuStr + ' WIB | Jarak: ' + Math.round(currentJarak) + 'm', 12, canvas.height - 10);
@@ -562,24 +756,24 @@
       video.classList.add('hidden');
     }
 
-    async function kirimAbsen() {
+    async function kirimAbsen(jenis) {
       const sel = document.getElementById('pilihNama');
       if (!sel.value) { alert('Pilih nama Anda terlebih dahulu!'); return; }
       if (!photoBase64) { alert('Ambil foto terlebih dahulu!'); return; }
 
-      const isPengajuan = (jenisAbsen === 'Cuti' || jenisAbsen === 'Izin' || jenisAbsen === 'Sakit');
+      const isPengajuan = (jenis === 'Cuti' || jenis === 'Izin' || jenis === 'Sakit');
       const durasi = Number(document.getElementById('inputDurasi').value || 1);
       const alasan = document.getElementById('inputAlasan').value.trim();
 
       if (isPengajuan && !alasan) {
-        alert('Wajib mengisi alasan / keterangan untuk pengajuan ' + jenisAbsen + '!');
+        alert('Wajib mengisi alasan / keterangan untuk pengajuan ' + jenis + '!');
         return;
       }
 
       if (!isPengajuan) {
         if (!currentPos) { alert('Lokasi GPS belum ditemukan. Pastikan GPS aktif!'); return; }
         if (currentJarak > appData.setting.radius) {
-          alert('Anda berada di luar radius lokasi (' + Math.round(currentJarak) + ' meter). Absen Masuk/Pulang ditolak!');
+          alert('Anda berada di luar radius lokasi SPPBE (' + Math.round(currentJarak) + ' meter). Clock In/Out ditolak!');
           return;
         }
       }
@@ -590,8 +784,8 @@
         id: opt.value,
         nama: opt.dataset.nama,
         jabatan: opt.dataset.jabatan,
-        jenis: jenisAbsen,
-        kegiatan: isPengajuan ? 'Pengajuan ' + jenisAbsen : document.getElementById('pilihKegiatan').value,
+        jenis: jenis,
+        kegiatan: isPengajuan ? 'Pengajuan ' + jenis : document.getElementById('pilihKegiatan').value,
         koordinat: currentPos ? currentPos.lat + ', ' + currentPos.lng : 'Pengajuan Jarak Jauh',
         jarak: currentPos ? Math.round(currentJarak) + ' meter' : '-',
         foto: photoBase64,
@@ -600,7 +794,7 @@
         approval: isPengajuan ? 'Menunggu Manajer' : 'Hadir'
       };
 
-      showLoader(true, 'Mengirim data & foto ke server...');
+      showLoader(true, 'Mengirim data ke SunFish HRIS...');
       try {
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
@@ -619,12 +813,191 @@
       showLoader(false);
     }
 
-    function switchView(view) {
-      document.getElementById('viewAbsen').classList.toggle('hidden', view !== 'absen');
-      document.getElementById('viewLogin').classList.toggle('hidden', view !== 'login');
-      document.getElementById('viewAdmin').classList.toggle('hidden', view !== 'admin');
-      document.getElementById('btnNavAdmin').classList.toggle('hidden', view !== 'absen');
-      document.getElementById('btnNavAbsen').classList.toggle('hidden', view === 'absen');
+    function bukaModalPin() {
+      const sel = document.getElementById('pilihNama');
+      if (!sel.value) { alert('Pilih nama Anda terlebih dahulu di kartu profil!'); return; }
+      if (gajiTerbuka) {
+        switchBottomTab('gaji');
+        return;
+      }
+      const opt = sel.options[sel.selectedIndex];
+      document.getElementById('pinNamaLabel').innerText = 'Masukkan PIN Pribadi untuk ' + opt.dataset.nama + ' (Default awal: 1234)';
+      document.getElementById('inputPinKaryawan').value = '';
+      document.getElementById('modalPin').classList.remove('hidden');
+    }
+
+    async function verifikasiPin() {
+      const sel = document.getElementById('pilihNama');
+      const pin = document.getElementById('inputPinKaryawan').value.trim();
+      if (!pin) { alert('Masukkan PIN pribadi Anda!'); return; }
+
+      document.getElementById('modalPin').classList.add('hidden');
+      showLoader(true, 'Memverifikasi PIN & memuat Slip Gaji...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'cekPinKaryawan', id: sel.value, pin: pin })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          gajiTerbuka = true;
+          renderProfilDanGaji(json.profil, json.slipGaji);
+          switchBottomTab('gaji');
+        } else {
+          alert(json.message);
+        }
+      } catch (e) {
+        alert('Gagal memverifikasi PIN.');
+      }
+      showLoader(false);
+    }
+
+    function kunciUlangGaji() {
+      gajiTerbuka = false;
+      switchBottomTab('beranda');
+    }
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function renderProfilDanGaji(profil, listGaji) {
+      document.getElementById('gajiNama').innerText = profil.nama;
+      document.getElementById('gajiJabatan').innerText = 'NIK: ' + profil.id + ' | ' + profil.jabatan + ' (Shift ' + profil.shift + ')';
+      document.getElementById('profKtp').innerText = profil.noKtp;
+      document.getElementById('profEmail').innerText = profil.email;
+      document.getElementById('profBank').innerText = profil.bank;
+      document.getElementById('profBpjsKes').innerText = profil.bpjsKes;
+      document.getElementById('profBpjsTk').innerText = profil.bpjsTk;
+
+      const box = document.getElementById('listSlipGaji');
+      box.innerHTML = '';
+
+      if (!listGaji || listGaji.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'text-xs text-slate-400 text-center p-4 bg-slate-50 rounded-xl';
+        p.textContent = 'Belum ada data slip gaji yang diterbitkan oleh Keuangan.';
+        box.appendChild(p);
+        return;
+      }
+
+      listGaji.forEach(function(g) {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-xl p-3.5 bg-white shadow-sm space-y-1.5 text-xs';
+
+        const head = document.createElement('div');
+        head.className = 'flex justify-between items-center border-b pb-2 mb-1';
+        const spPer = document.createElement('span');
+        spPer.className = 'font-extrabold text-sky-800';
+        spPer.textContent = 'Periode: ' + g.periode;
+        const spSt = document.createElement('span');
+        spSt.className = g.statusTransfer === 'Sudah Transfer'
+          ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]'
+          : 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]';
+        spSt.textContent = g.statusTransfer;
+        head.appendChild(spPer);
+        head.appendChild(spSt);
+        card.appendChild(head);
+
+        const items = [
+          ['Gaji Pokok', formatRupiah(g.gajiPokok)],
+          ['Tunjangan Tetap', formatRupiah(g.tunjangan)],
+          ['Uang Makan & Transport', formatRupiah(g.makanTransport)],
+          ['Lembur / Bonus', formatRupiah(g.lembur)],
+          ['Potongan BPJS', '- ' + formatRupiah(g.potBpjs)],
+          ['Potongan Lainnya', '- ' + formatRupiah(g.potLain)]
+        ];
+
+        items.forEach(function(pair) {
+          const r = document.createElement('div');
+          r.className = 'flex justify-between text-slate-600';
+          const s1 = document.createElement('span');
+          s1.textContent = pair[0];
+          const s2 = document.createElement('span');
+          s2.className = 'font-mono font-semibold';
+          s2.textContent = pair[1];
+          r.appendChild(s1);
+          r.appendChild(s2);
+          card.appendChild(r);
+        });
+
+        const tot = document.createElement('div');
+        tot.className = 'flex justify-between items-center border-t pt-2 mt-2 font-extrabold text-sm text-emerald-700';
+        const st1 = document.createElement('span');
+        st1.textContent = 'TAKE HOME PAY';
+        const st2 = document.createElement('span');
+        st2.className = 'font-mono';
+        st2.textContent = formatRupiah(g.totalBersih);
+        tot.appendChild(st1);
+        tot.appendChild(st2);
+        card.appendChild(tot);
+
+        box.appendChild(card);
+      });
+    }
+
+    function renderRiwayatPribadi(nik, nama) {
+      document.getElementById('riwayatSub').innerText = 'Riwayat Absensi & Status ACC: ' + nama;
+      const list = appData.rekap.filter(function(r) { return r.id === nik; });
+      const box = document.getElementById('listRiwayatKaryawan');
+      box.innerHTML = '';
+
+      if (list.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'text-slate-400 text-center p-4';
+        p.textContent = 'Belum ada riwayat absensi atau pengajuan untuk ' + nama + '.';
+        box.appendChild(p);
+        return;
+      }
+
+      list.slice(0, 30).forEach(function(r) {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-xl p-3 bg-slate-50 flex justify-between items-center';
+
+        const left = document.createElement('div');
+        const t1 = document.createElement('div');
+        t1.className = 'font-extrabold text-slate-800';
+        t1.textContent = r.jenis + (r.durasi > 1 ? ' (' + r.durasi + ' Hari)' : '');
+        const t2 = document.createElement('div');
+        t2.className = 'text-[11px] font-mono text-slate-500';
+        t2.textContent = r.waktu;
+        left.appendChild(t1);
+        left.appendChild(t2);
+        if (r.alasan && r.alasan !== '-') {
+          const t3 = document.createElement('div');
+          t3.className = 'text-[11px] text-slate-600 mt-0.5';
+          t3.textContent = 'Ket: ' + r.alasan;
+          left.appendChild(t3);
+        }
+
+        const badge = document.createElement('span');
+        badge.className = r.approval === 'Menunggu Manajer'
+          ? 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]'
+          : (r.approval === 'Ditolak'
+            ? 'px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-bold text-[10px]'
+            : 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]');
+        badge.textContent = r.approval;
+
+        card.appendChild(left);
+        card.appendChild(badge);
+        box.appendChild(card);
+      });
+    }
+
+    function switchBottomTab(tab) {
+      document.getElementById('viewBeranda').classList.toggle('hidden', tab !== 'beranda');
+      document.getElementById('viewGaji').classList.toggle('hidden', tab !== 'gaji');
+      document.getElementById('viewRiwayat').classList.toggle('hidden', tab !== 'riwayat');
+      document.getElementById('viewLogin').classList.toggle('hidden', tab !== 'manajer');
+      document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin');
+
+      const navs = { beranda: 'navBeranda', gaji: 'navGaji', riwayat: 'navRiwayat', manajer: 'navManajer' };
+      Object.keys(navs).forEach(function(k) {
+        const active = (k === tab) || (tab === 'admin' && k === 'manajer');
+        document.getElementById(navs[k]).className = active
+          ? 'flex flex-col items-center text-sky-700 font-extrabold'
+          : 'flex flex-col items-center text-slate-400 font-semibold';
+      });
     }
 
     async function prosesLogin() {
@@ -635,7 +1008,7 @@
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'login', username: u, password: p }) });
         const json = await res.json();
         if (json.status === 'success') {
-          switchView('admin');
+          switchBottomTab('admin');
         } else {
           alert(json.message);
         }
@@ -654,8 +1027,8 @@
       const mapBtn = { rekap: 'btnTabRekap', approval: 'btnTabApproval', karyawan: 'btnTabKaryawan', gps: 'btnTabGps' };
       Object.keys(mapBtn).forEach(function(k) {
         document.getElementById(mapBtn[k]).className = (k === tab)
-          ? 'px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white'
-          : 'px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-600 border';
+          ? 'px-4 py-2 rounded-xl text-xs font-extrabold melon-btn text-white shadow-sm'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
       });
     }
 
@@ -746,7 +1119,7 @@
           const a = document.createElement('a');
           a.href = r.foto;
           a.target = '_blank';
-          a.className = 'text-emerald-600 underline font-semibold';
+          a.className = 'text-sky-600 underline font-semibold';
           a.textContent = 'Lihat';
           td7.appendChild(a);
         } else {
@@ -793,7 +1166,7 @@
         td2.textContent = r.nama + ' (' + r.jabatan + ')';
 
         const td3 = document.createElement('td');
-        td3.className = 'p-3 font-bold text-blue-700';
+        td3.className = 'p-3 font-bold text-sky-700';
         td3.textContent = r.jenis + ' - ' + r.durasi + ' Hari';
 
         const td4 = document.createElement('td');
@@ -806,7 +1179,7 @@
           const a = document.createElement('a');
           a.href = r.foto;
           a.target = '_blank';
-          a.className = 'text-blue-600 underline font-semibold';
+          a.className = 'text-sky-600 underline font-semibold';
           a.textContent = 'Cek Bukti';
           td5.appendChild(a);
         } else {
@@ -816,12 +1189,12 @@
         const td6 = document.createElement('td');
         td6.className = 'p-3 text-center space-x-1';
         const btnOk = document.createElement('button');
-        btnOk.className = 'bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-bold';
+        btnOk.className = 'melon-btn text-white px-2.5 py-1 rounded font-bold';
         btnOk.textContent = 'Setujui';
         btnOk.onclick = function() { prosesApproval(r, 'Disetujui'); };
 
         const btnNo = document.createElement('button');
-        btnNo.className = 'bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded font-bold';
+        btnNo.className = 'red-btn text-white px-2.5 py-1 rounded font-bold';
         btnNo.textContent = 'Tolak';
         btnNo.onclick = function() { prosesApproval(r, 'Ditolak'); };
 
@@ -910,7 +1283,7 @@
         td4.textContent = k.shift;
 
         const td5 = document.createElement('td');
-        td5.className = 'p-3 font-extrabold text-blue-700';
+        td5.className = 'p-3 font-extrabold text-sky-700';
         td5.textContent = k.sisaCuti + ' Hari';
 
         const td6 = document.createElement('td');
