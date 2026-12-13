@@ -63,8 +63,9 @@
   <!-- ================= HALAMAN AWAL: SPLIT-SCREEN SIGN IN ================= -->
   <section id="viewSignIn" class="min-h-[calc(100vh-6px)] flex flex-col lg:flex-row">
     <!-- SISI KIRI: FORM SIGN IN BERSIH -->
-         <div class="w-full lg:w-[440px] xl:w-[480px] mobile-login-bg lg:bg-none lg:bg-white flex-1 lg:flex-none flex flex-col justify-end lg:justify-center px-4 sm:px-10 pt-36 pb-5 lg:py-8 shadow-2xl z-10">
-      <div class="max-w-[315px] sm:max-w-sm mx-auto w-full space-y-3.5 bg-white/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl shadow-2xl lg:shadow-none lg:p-0 lg:bg-transparent">
+             <div class="w-full xl:w-[460px] mobile-login-bg xl:bg-none xl:bg-white flex-1 xl:flex-none flex flex-col justify-end xl:justify-center px-3 pt-44 pb-4 xl:p-10 shadow-2xl z-10">
+      <div class="max-w-[320px] mx-auto w-full space-y-3 bg-white/85 backdrop-blur-md p-4 sm:p-5 rounded-3xl shadow-2xl xl:shadow-none xl:p-0 xl:bg-transparent">
+
 
 
         <div class="flex items-center space-x-3">
@@ -82,7 +83,8 @@
           </div>
         </div>
 
-        <div>
+        <div class="hidden xl:block">
+
           <h2 class="text-2xl font-extrabold text-slate-900">Sign In</h2>
           <p class="text-xs text-slate-500 mt-1">Human Resource Information System & Absensi Terpadu</p>
         </div>
@@ -109,7 +111,8 @@
             <label class="block text-xs font-bold text-slate-600 mb-1">PIN Pribadi</label>
             <input type="password" id="signInPin" maxlength="6" placeholder="Masukkan PIN Anda" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono tracking-widest focus:ring-2 focus:ring-sky-500 outline-none">
           </div>
-          <div>
+                 <div class="hidden xl:block">
+
             <label class="block text-xs font-bold text-slate-600 mb-1">Unit Operasional</label>
             <input type="text" readonly value="SPPBE PT. Ladang Nanas Mas" class="w-full p-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-600">
           </div>
