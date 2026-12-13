@@ -32,9 +32,12 @@
       background-size: cover;
       background-position: center 55%;
     }
-    .melon-btn { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+       .melon-btn { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
     .red-btn { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
     .blue-btn { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%); }
+    .pertamina-blue-card { background: linear-gradient(145deg, rgba(0, 82, 155, 0.94), rgba(0, 114, 206, 0.90)); }
+    .pertamina-btn { background: linear-gradient(135deg, #004582 0%, #0072ce 100%); }
+
     @media print {
       body { background: #fff !important; color: #000 !important; }
       aside, nav, #rightPanel, #viewSignIn, #viewBeranda, #viewGaji, #viewRiwayat, #adminTabs, #adminStats, #filterTools, .no-print { display: none !important; }
@@ -64,7 +67,7 @@
   <section id="viewSignIn" class="min-h-[calc(100vh-6px)] flex flex-col lg:flex-row">
     <!-- SISI KIRI: FORM SIGN IN BERSIH -->
                 <div class="w-full xl:w-[460px] mobile-login-bg xl:bg-none xl:bg-white flex-1 xl:flex-none flex flex-col justify-center px-4 py-6 xl:p-10 shadow-2xl z-10">
-      <div class="max-w-[320px] mx-auto w-full space-y-3 bg-white/88 backdrop-blur-md p-4 sm:p-5 rounded-3xl shadow-2xl xl:shadow-none xl:p-0 xl:bg-transparent">
+            <div class="max-w-[320px] mx-auto w-full space-y-3 pertamina-blue-card text-white xl:text-slate-800 border border-white/25 xl:border-none backdrop-blur-md p-4 sm:p-5 rounded-3xl shadow-2xl xl:shadow-none xl:p-0 xl:bg-none xl:bg-transparent">
 
 
 
@@ -80,62 +83,65 @@
           </div>
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-widest bg-red-600 text-white px-2 py-0.5 rounded-full">SPPBE ELPIJI 3 KG</span>
-            <h1 class="font-extrabold text-base text-slate-900 mt-0.5">PT. LADANG NANAS MAS</h1>
+                        <h1 class="font-extrabold text-base text-white xl:text-slate-900 mt-0.5">PT. LADANG NANAS MAS</h1>
           </div>
         </div>
 
         <div class="hidden xl:block">
-
           <h2 class="text-2xl font-extrabold text-slate-900">Sign In</h2>
-          <p class="text-xs text-slate-500 mt-1">Human Resource Information System & Absensi Terpadu</p>
+          <p class="text-xs text-slate-500 mt-1">Sistem Informasi Kepegawaian & Absensi Terpadu</p>
         </div>
 
         <!-- PILIH ROLE MASUK -->
-        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-          <button type="button" id="tabRoleKaryawan" onclick="setRoleSignIn('karyawan')" class="py-2 rounded-lg bg-white text-sky-700 shadow-sm">
+        <div class="grid grid-cols-2 gap-2 bg-white/20 xl:bg-slate-100 p-1 rounded-xl text-xs font-bold">
+          <button type="button" id="tabRoleKaryawan" onclick="setRoleSignIn('karyawan')" class="py-2 rounded-lg bg-white text-[#00529B] shadow-sm">
             Personel / Karyawan
           </button>
-          <button type="button" id="tabRoleManajer" onclick="setRoleSignIn('manajer')" class="py-2 rounded-lg text-slate-500">
+          <button type="button" id="tabRoleManajer" onclick="setRoleSignIn('manajer')" class="py-2 rounded-lg text-sky-100 xl:text-slate-500">
             Manajer / HRD
           </button>
         </div>
 
         <!-- FORM KARYAWAN -->
-        <div id="formSignInKaryawan" class="space-y-4">
+        <div id="formSignInKaryawan" class="space-y-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Karyawan</label>
-            <select id="signInPilihNama" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-sky-500 outline-none">
+            <label class="block text-xs font-bold text-sky-100 xl:text-slate-600 mb-1">Nama Karyawan</label>
+            <select id="signInPilihNama" class="w-full p-2.5 bg-white border border-white/40 xl:border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-sky-300 outline-none">
               <option value="">-- Memuat Daftar Karyawan --</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">PIN Pribadi</label>
-            <input type="password" id="signInPin" maxlength="6" placeholder="Masukkan PIN Anda" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono tracking-widest focus:ring-2 focus:ring-sky-500 outline-none">
+            <label class="block text-xs font-bold text-sky-100 xl:text-slate-600 mb-1">PIN Pribadi</label>
+            <input type="password" id="signInPin" maxlength="6" placeholder="Masukkan PIN Anda" class="w-full p-2.5 bg-white border border-white/40 xl:border-slate-300 rounded-xl text-sm text-slate-800 font-mono tracking-widest focus:ring-2 focus:ring-sky-300 outline-none">
           </div>
-                 <div class="hidden xl:block">
-
+          <div class="hidden xl:block">
             <label class="block text-xs font-bold text-slate-600 mb-1">Unit Operasional</label>
             <input type="text" readonly value="SPPBE PT. Ladang Nanas Mas" class="w-full p-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-600">
           </div>
-          <button type="button" onclick="prosesSignInKaryawan()" class="w-full py-3.5 blue-btn hover:opacity-95 text-white font-extrabold rounded-xl shadow-md text-sm">
+          <button type="button" onclick="prosesSignInKaryawan()" class="w-full py-3 bg-white text-[#00529B] xl:pertamina-btn xl:text-white hover:opacity-95 font-extrabold rounded-xl shadow-md text-sm">
             Masuk Dashboard Karyawan
           </button>
         </div>
 
         <!-- FORM MANAJER -->
-        <div id="formSignInManajer" class="hidden space-y-4">
+        <div id="formSignInManajer" class="hidden space-y-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">User ID Manajer / Admin</label>
-            <input type="text" id="loginUser" placeholder="Username" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+            <label class="block text-xs font-bold text-sky-100 xl:text-slate-600 mb-1">User ID Manajer / Admin</label>
+            <input type="text" id="loginUser" placeholder="Username" class="w-full p-2.5 bg-white border border-white/40 xl:border-slate-300 rounded-xl text-sm text-slate-800">
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Password</label>
-            <input type="password" id="loginPass" placeholder="Password" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+            <label class="block text-xs font-bold text-sky-100 xl:text-slate-600 mb-1">Password</label>
+            <input type="password" id="loginPass" placeholder="Password" class="w-full p-2.5 bg-white border border-white/40 xl:border-slate-300 rounded-xl text-sm text-slate-800">
           </div>
-          <div>
+          <div class="hidden xl:block">
             <label class="block text-xs font-bold text-slate-600 mb-1">Unit Operasional</label>
             <input type="text" readonly value="SPPBE PT. Ladang Nanas Mas" class="w-full p-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-600">
           </div>
+          <button type="button" onclick="prosesLoginManajer()" class="w-full py-3 bg-white text-[#00529B] xl:pertamina-btn xl:text-white hover:opacity-95 font-extrabold rounded-xl shadow-md text-sm">
+            Masuk Portal Manajer
+          </button>
+        </div>
+
           <button type="button" onclick="prosesLoginManajer()" class="w-full py-3.5 melon-btn hover:opacity-95 text-white font-extrabold rounded-xl shadow-md text-sm">
             Masuk Portal Manajer
           </button>
