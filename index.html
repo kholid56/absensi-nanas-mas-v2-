@@ -20,6 +20,12 @@
       background-size: cover;
       background-position: center;
     }
+     .mobile-login-bg {
+   background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.72)), url('bg-login.jpg.jpg');
+   background-size: cover;
+   background-position: center 35%;
+ }
+
     .hero-totem {
       background-image: linear-gradient(to right, rgba(15, 23, 42, 0.80), rgba(3, 105, 161, 0.35)), url('bg-sppbe.jpg.jpg');
       background-size: cover;
@@ -56,8 +62,9 @@
   <!-- ================= HALAMAN AWAL: SPLIT-SCREEN SIGN IN ================= -->
   <section id="viewSignIn" class="min-h-[calc(100vh-6px)] flex flex-col lg:flex-row">
     <!-- SISI KIRI: FORM SIGN IN BERSIH -->
-    <div class="w-full lg:w-[440px] xl:w-[480px] bg-white flex flex-col justify-center px-6 sm:px-12 py-10 shadow-2xl z-10">
-      <div class="max-w-sm mx-auto w-full space-y-6">
+        <div class="w-full lg:w-[440px] xl:w-[480px] mobile-login-bg lg:bg-none lg:bg-white flex-1 lg:flex-none flex flex-col justify-center px-4 sm:px-10 py-8 shadow-2xl z-10">
+      <div class="max-w-sm mx-auto w-full space-y-5 bg-white/95 backdrop-blur-md p-6 sm:p-7 rounded-3xl shadow-2xl lg:shadow-none lg:p-0 lg:bg-transparent">
+
         <div class="flex items-center space-x-3">
           <div class="w-12 h-12 rounded-2xl gas-sidebar text-white flex items-center justify-center shadow-md">
             <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
