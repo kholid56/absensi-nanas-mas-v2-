@@ -179,11 +179,17 @@
         </div>
       </div>
 
-      <!-- PROFIL PERSONEL LOGIN -->
-      <div class="p-4 mx-3 mt-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
-        <p class="text-[10px] text-sky-200 uppercase font-bold">Personel Login</p>
-        <p id="sideNama" class="font-extrabold text-sm text-white truncate">-</p>
-        <p id="sideJabatan" class="text-[11px] text-emerald-300 truncate">-</p>
+            <!-- PROFIL PERSONEL LOGIN -->
+      <div class="p-4 mx-3 mt-4 rounded-2xl bg-white/10 border border-white/15 flex items-center space-x-3">
+        <div class="w-11 h-11 rounded-full bg-white/20 border-2 border-white/70 overflow-hidden flex items-center justify-center shrink-0 shadow">
+          <img id="sideFoto" src="" alt="Foto" class="hidden w-full h-full object-cover">
+          <span id="sideInisial" class="font-extrabold text-sm text-white">-</span>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[10px] text-sky-200 uppercase font-bold">Personel Login</p>
+          <p id="sideNama" class="font-extrabold text-sm text-white truncate">-</p>
+          <p id="sideJabatan" class="text-[11px] text-emerald-300 truncate">-</p>
+        </div>
       </div>
 
       <!-- MENU SIDEBAR -->
@@ -191,6 +197,10 @@
         <button onclick="switchMainMenu('beranda', 'Kerja')" id="sideBtnBeranda" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-white text-slate-900 shadow">
           <span>🏠</span><span>Dashboard Absensi</span>
         </button>
+        <button onclick="switchMainMenu('briefing')" id="sideBtnBriefing" class="hidden w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-amber-400 text-slate-950 font-extrabold shadow">
+          <span>📢</span><span>Foto Briefing Pagi</span>
+        </button>
+
         <button onclick="switchMainMenu('beranda', 'Cuti')" id="sideBtnCuti" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-white/85 hover:bg-white/10 transition">
           <span>🏖️</span><span>Pengajuan Cuti / Izin / Sakit</span>
         </button>
@@ -215,17 +225,24 @@
       <!-- KOLOM TENGAH: AREA KERJA UTAMA -->
       <div class="flex-1 p-4 md:p-6 space-y-5 max-w-4xl mx-auto w-full">
 
-        <!-- HERO BANNER FOTO TOTEM SPPBE -->
+              <!-- HERO BANNER FOTO TOTEM SPPBE -->
         <div class="hero-totem rounded-3xl p-5 md:p-6 text-white shadow-lg border border-slate-200 flex justify-between items-center min-h-[140px]">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-red-600 text-white px-2.5 py-0.5 rounded-full shadow">Sistem Absensi OPERASIONAL</span>
-            <h2 id="welcomeTitle" class="font-extrabold text-lg md:text-xl tracking-tight mt-1.5 drop-shadow">Selamat Bertugas!</h2>
-            <p id="welcomeSub" class="text-xs text-sky-100 drop-shadow">SPPBE PT. Ladang Nanas Mas</p>
+          <div class="flex items-center space-x-4">
+            <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/20 border-2 border-white shadow-lg overflow-hidden flex items-center justify-center shrink-0 backdrop-blur-sm">
+              <img id="bannerFoto" src="" alt="Profil" class="hidden w-full h-full object-cover">
+              <span id="bannerInisial" class="font-extrabold text-xl md:text-2xl text-white drop-shadow">-</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest bg-red-600 text-white px-2.5 py-0.5 rounded-full shadow">OPERASIONAL SPPBE</span>
+              <h2 id="welcomeTitle" class="font-extrabold text-lg md:text-xl tracking-tight mt-1.5 drop-shadow">Selamat Bertugas!</h2>
+              <p id="welcomeSub" class="text-xs text-sky-100 drop-shadow">SPPBE PT. Ladang Nanas Mas</p>
+            </div>
           </div>
-          <button onclick="keluarSignIn()" class="lg:hidden red-btn text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow">
+          <button onclick="keluarSignIn()" class="lg:hidden red-btn text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow shrink-0">
             Keluar
           </button>
         </div>
+ 
 
         <!-- VIEW 1: BERANDA ABSENSI & PENGAJUAN -->
         <main id="viewBeranda" class="space-y-5">
@@ -321,6 +338,37 @@
             </div>
           </div>
         </main>
+        <!-- VIEW BRIEFING PAGI (KHUSUS SPV & GATEKEEPER) -->
+        <section id="viewBriefing" class="hidden bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex justify-between items-center border-b pb-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#00529B] text-white px-2.5 py-0.5 rounded-full">LAPORAN PERTAMINA</span>
+              <h2 class="font-extrabold text-base text-slate-900 mt-1">Foto Morning Briefing Pagi</h2>
+              <p id="briefingPetugasInfo" class="text-xs text-slate-500">Petugas: -</p>
+            </div>
+            <button type="button" onclick="switchMainMenu('beranda', 'Kerja')" class="text-xs font-bold text-slate-500 hover:text-slate-800">← Kembali</button>
+          </div>
+
+          <div class="relative bg-slate-950 rounded-2xl overflow-hidden aspect-[4/3] max-h-[420px] mx-auto flex items-center justify-center shadow-inner">
+            <video id="videoBriefing" autoplay playsinline class="w-full h-full object-cover"></video>
+            <canvas id="canvasBriefing" class="hidden"></canvas>
+            <img id="previewBriefing" class="hidden w-full h-full object-cover" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="balikKameraBriefing()" class="py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-extrabold">
+              🔄 Balik Kamera
+            </button>
+            <button type="button" onclick="jepretFotoBriefing()" class="py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-extrabold shadow">
+              📸 Jepret Foto
+            </button>
+          </div>
+
+          <button type="button" onclick="kirimFotoBriefing()" class="w-full py-3.5 pertamina-btn hover:opacity-95 text-white font-extrabold rounded-xl shadow-md text-xs tracking-wide">
+            ✅ KIRIM FOTO BRIEFING PAGI
+          </button>
+        </section>
+
 
         <!-- VIEW 2: SLIP GAJI & PROFIL PRIBADI -->
         <section id="viewGaji" class="hidden bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5">
@@ -365,6 +413,8 @@
             </button>
             <button id="btnTabKaryawan" onclick="switchAdminTab('karyawan')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Data Karyawan & Cuti</button>
             <button id="btnTabGps" onclick="switchAdminTab('gps')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Pengaturan GPS</button>
+             <button id="btnTabBriefingAdmin" onclick="switchAdminTab('briefing')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Foto Briefing Pertamina</button>
+
           </div>
 
           <div id="tabRekapAdmin" class="space-y-4">
@@ -524,6 +574,19 @@
               Simpan Pengaturan GPS
             </button>
           </div>
+                    <div id="tabBriefingAdmin" class="hidden bg-white rounded-2xl p-5 shadow-sm border space-y-4">
+            <div class="flex flex-wrap justify-between items-center border-b pb-3 gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm text-slate-800">Dokumentasi Morning Briefing Pagi (Laporan Pertamina)</h3>
+                <p class="text-xs text-slate-400">Foto otomatis diambil oleh SPV / Gatekeeper di lapangan SPPBE</p>
+              </div>
+              <button onclick="window.print()" class="pertamina-btn text-white px-4 py-2 rounded-xl text-xs font-bold shadow no-print">
+                🖨️ Cetak / Simpan PDF Pertamina
+              </button>
+            </div>
+            <div id="gridBriefingAdmin" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
         </section>
       </div>
 
@@ -629,11 +692,15 @@
     const scriptId = 'AKfycbxL9G06LOuASC-czOB879RkMEgA07kNq0qnmwLGc4IUOuaRWf6orj2n9dYB_SXM93JMGw';
     const API_URL = 'https://' + hostUrl + '/macros/s/' + scriptId + '/exec';
 
-    let appData = { karyawan: [], setting: {}, rekap: [] };
+     let appData = { karyawan: [], setting: {}, rekap: [], briefing: [] };
+
     let currentUser = null;
     let currentPos = null;
     let currentJarak = 99999;
     let modePengajuanAktif = 'Masuk';
+     let fotoBriefingBase64 = '';
+ let facingBriefing = 'environment';
+
     let photoBase64 = '';
 
     setInterval(function() {
@@ -713,6 +780,8 @@
           opt.dataset.jabatan = k.jabatan;
           opt.dataset.shift = k.shift;
           opt.dataset.cuti = k.sisaCuti;
+                    opt.dataset.foto = k.fotoProfil || '';
+
           opt.textContent = k.nama + ' (' + k.jabatan + ')';
           sel.appendChild(opt);
         }
@@ -749,6 +818,13 @@
           document.getElementById('welcomeTitle').innerText = 'Selamat Bertugas, ' + currentUser.nama + '!';
           document.getElementById('welcomeSub').innerText = 'NIK: ' + currentUser.id + ' • ' + currentUser.jabatan + ' (Shift ' + currentUser.shift + ')';
           document.getElementById('teksSisaCuti').innerText = currentUser.sisaCuti;
+                    tampilkanFotoProfil(opt.dataset.nama, opt.dataset.foto);
+          const jabLower = (opt.dataset.jabatan || '').toLowerCase();
+          const bolehBriefing = jabLower.includes('spv') || jabLower.includes('supervisor') || jabLower.includes('gatekeeper');
+          document.getElementById('sideBtnBriefing').classList.toggle('hidden', !bolehBriefing);
+          const elBannerBrief = document.getElementById('bannerAksesBriefing');
+          if (elBannerBrief) { elBannerBrief.classList.toggle('hidden', !bolehBriefing); }
+
 
           document.getElementById('menuSidebarKaryawan').classList.remove('hidden');
           document.getElementById('widgetCutiKanan').classList.remove('hidden');
@@ -836,11 +912,19 @@
       document.getElementById('viewBeranda').classList.toggle('hidden', tab !== 'beranda');
       document.getElementById('viewGaji').classList.toggle('hidden', tab !== 'gaji');
       document.getElementById('viewRiwayat').classList.toggle('hidden', tab !== 'riwayat');
+      document.getElementById('viewBriefing').classList.toggle('hidden', tab !== 'briefing');
+
       document.getElementById('viewAdmin').classList.add('hidden');
 
-      if (tab === 'beranda' && subMode) {
+          if (tab === 'beranda' && subMode) {
         pilihModeForm(subMode);
       }
+      if (tab === 'briefing') {
+        mulaiKameraBriefing();
+      }
+  
+
+      
 
       const sideBtns = { beranda: 'sideBtnBeranda', gaji: 'sideBtnGaji', riwayat: 'sideBtnRiwayat' };
       Object.keys(sideBtns).forEach(function(k) {
@@ -1198,19 +1282,22 @@
         box.appendChild(card);
       });
     }
-    function switchAdminTab(tab) {
+       function switchAdminTab(tab) {
       document.getElementById('tabRekapAdmin').classList.toggle('hidden', tab !== 'rekap');
       document.getElementById('tabApprovalAdmin').classList.toggle('hidden', tab !== 'approval');
       document.getElementById('tabKaryawanAdmin').classList.toggle('hidden', tab !== 'karyawan');
       document.getElementById('tabGpsAdmin').classList.toggle('hidden', tab !== 'gps');
+      document.getElementById('tabBriefingAdmin').classList.toggle('hidden', tab !== 'briefing');
+      if (tab === 'briefing') { renderBriefingAdmin(); }
 
-      const mapBtn = { rekap: 'btnTabRekap', approval: 'btnTabApproval', karyawan: 'btnTabKaryawan', gps: 'btnTabGps' };
+      const mapBtn = { rekap: 'btnTabRekap', approval: 'btnTabApproval', karyawan: 'btnTabKaryawan', gps: 'btnTabGps', briefing: 'btnTabBriefingAdmin' };
       Object.keys(mapBtn).forEach(function(k) {
         document.getElementById(mapBtn[k]).className = (k === tab)
           ? 'px-4 py-2 rounded-xl text-xs font-extrabold melon-btn text-white shadow-sm'
           : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
       });
     }
+ 
 
     function renderRekapAdmin() {
       const bulanVal = document.getElementById('filterBulan').value;
@@ -1562,6 +1649,128 @@
       }
       showLoader(false);
     }
+        function formatLinkFotoDrive(url) {
+      if (!url) return '';
+      const match = url.match(/[-\w]{25,}/);
+           return match ? 'https://' + 'drive.google' + '.com/thumbnail?id=' + match[0] + '&sz=w400' : url;
+ 
+    }
+
+    function tampilkanFotoProfil(nama, rawUrl) {
+      const inisial = (nama || 'P').split(' ').map(function(w) { return w[0]; }).slice(0, 2).join('').toUpperCase();
+      const imgUrl = formatLinkFotoDrive(rawUrl);
+      ['side', 'banner'].forEach(function(prefix) {
+        const img = document.getElementById(prefix + 'Foto');
+        const txt = document.getElementById(prefix + 'Inisial');
+        if (!img || !txt) return;
+        txt.innerText = inisial;
+        if (imgUrl) {
+          img.src = imgUrl;
+          img.classList.remove('hidden');
+          txt.classList.add('hidden');
+          img.onerror = function() { img.classList.add('hidden'); txt.classList.remove('hidden'); };
+        } else {
+          img.classList.add('hidden');
+          txt.classList.remove('hidden');
+        }
+      });
+    }
+
+    async function mulaiKameraBriefing() {
+      fotoBriefingBase64 = '';
+      document.getElementById('briefingPetugasInfo').innerText = 'Petugas: ' + (currentUser ? currentUser.nama + ' (' + currentUser.jabatan + ')' : '-');
+      document.getElementById('previewBriefing').classList.add('hidden');
+      document.getElementById('videoBriefing').classList.remove('hidden');
+      try {
+        const vid = document.getElementById('videoBriefing');
+        if (vid.srcObject) { vid.srcObject.getTracks().forEach(function(t) { t.stop(); }); }
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facingBriefing } });
+        vid.srcObject = stream;
+      } catch (e) {
+        alert('Mohon izinkan akses kamera pada perangkat Anda.');
+      }
+    }
+
+    function balikKameraBriefing() {
+      facingBriefing = (facingBriefing === 'environment') ? 'user' : 'environment';
+      mulaiKameraBriefing();
+    }
+
+    function jepretFotoBriefing() {
+      const video = document.getElementById('videoBriefing');
+      const canvas = document.getElementById('canvasBriefing');
+      const preview = document.getElementById('previewBriefing');
+      const namaStr = currentUser ? currentUser.nama + ' (' + currentUser.jabatan + ')' : 'SPV / GATEKEEPER';
+      const waktuStr = new Date().toLocaleString('id-ID');
+
+      canvas.width = 640;
+      canvas.height = 480;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = 'rgba(0, 82, 155, 0.85)';
+      ctx.fillRect(0, canvas.height - 52, canvas.width, 52);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('MORNING BRIEFING - SPPBE PT. LADANG NANAS MAS', 14, canvas.height - 30);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '12px monospace';
+      ctx.fillText(waktuStr + ' WIB | Oleh: ' + namaStr, 14, canvas.height - 12);
+
+      fotoBriefingBase64 = canvas.toDataURL('image/jpeg', 0.8);
+      preview.src = fotoBriefingBase64;
+      preview.classList.remove('hidden');
+      video.classList.add('hidden');
+    }
+
+    async function kirimFotoBriefing() {
+      if (!fotoBriefingBase64) { alert('Silakan jepret foto briefing terlebih dahulu!'); return; }
+      showLoader(true, 'Mengirim Foto Briefing Pagi...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'kirimBriefing',
+            nama: currentUser.nama,
+            jabatan: currentUser.jabatan,
+            foto: fotoBriefingBase64
+          })
+        });
+        const json = await res.json();
+        alert(json.message);
+        if (json.status === 'success') {
+          mulaiKameraBriefing();
+          loadData();
+        }
+      } catch (e) {
+        alert('Gagal mengirim foto briefing.');
+      }
+      showLoader(false);
+    }
+
+    function renderBriefingAdmin() {
+      const grid = document.getElementById('gridBriefingAdmin');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const list = appData.briefing || [];
+      if (list.length === 0) {
+        grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full text-center py-8">Belum ada foto morning briefing yang dikirim.</p>';
+        return;
+      }
+      list.forEach(function(b) {
+        const card = document.createElement('div');
+        card.className = 'border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 shadow-sm';
+        const imgUrl = formatLinkFotoDrive(b.foto);
+        card.innerHTML = '<a href="' + b.foto + '" target="_blank"><img src="' + imgUrl + '" class="w-full aspect-[4/3] object-cover bg-slate-900"></a>' +
+                         '<div class="p-3 text-xs space-y-0.5">' +
+                         '<p class="font-extrabold text-[#00529B]">' + b.waktu + ' WIB</p>' +
+                         '<p class="font-bold text-slate-800">' + b.nama + '</p>' +
+                         '<p class="text-[11px] text-slate-500">' + b.jabatan + '</p>' +
+                         '</div>';
+        grid.appendChild(card);
+      });
+    }
+  
   </script>
 </body>
 </html>
